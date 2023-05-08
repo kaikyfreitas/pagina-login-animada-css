@@ -1,0 +1,162 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #1a1a2e;
+    overflow: hidden; /* Esconde as partes das formas que saem da tela */
+}
+
+/* --- Fundo Animado --- */
+.background-shapes .shape {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(150px);
+}
+
+.shape1 {
+    width: 400px;
+    height: 400px;
+    background: #8E2DE2;
+    top: -100px;
+    left: -100px;
+    animation: float 15s infinite ease-in-out;
+}
+
+.shape2 {
+    width: 500px;
+    height: 500px;
+    background: #4A00E0;
+    bottom: -150px;
+    right: -150px;
+    animation: float 20s infinite ease-in-out reverse;
+}
+
+.shape3 {
+    width: 300px;
+    height: 300px;
+    background: #00c6ff;
+    bottom: 50%;
+    right: 40%;
+    animation: float 18s infinite ease-in-out;
+}
+
+@keyframes float {
+    0% { transform: translateY(0) translateX(0); }
+    50% { transform: translateY(-30px) translateX(20px); }
+    100% { transform: translateY(0) translateX(0); }
+}
+
+/* --- Container do Login (Glassmorphism) --- */
+.login-container {
+    position: relative;
+    z-index: 2;
+    animation: fade-in 1s ease-in-out forwards;
+}
+
+@keyframes fade-in {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.login-form {
+    width: 380px;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    color: #fff;
+    text-align: center;
+}
+
+.login-form h2 {
+    margin-bottom: 30px;
+    font-weight: 600;
+}
+
+/* Input com Label Flutuante */
+.input-group {
+    position: relative;
+    margin-bottom: 35px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 10px 0;
+    font-size: 16px;
+    color: #fff;
+    border: none;
+    background: transparent;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.5);
+    outline: none;
+}
+
+.input-group label {
+    position: absolute;
+    top: 10px;
+    left: 0;
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.7);
+    pointer-events: none;
+    transition: .5s;
+}
+
+.input-group input:focus ~ label,
+.input-group input:valid ~ label {
+    top: -20px;
+    left: 0;
+    color: #00c6ff;
+    font-size: 12px;
+}
+
+.input-group label .fas {
+    margin-right: 5px;
+}
+
+/* Botão */
+button {
+    width: 100%;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    background: linear-gradient(90deg, #8E2DE2, #4A00E0);
+    color: white;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(142, 45, 226, 0.4);
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(142, 45, 226, 0.6);
+}
+
+.form-footer {
+    margin-top: 25px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.form-footer a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s;
+}
+
+.form-footer a:hover {
+    color: #fff;
+}
